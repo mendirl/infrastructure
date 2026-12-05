@@ -61,3 +61,13 @@ in powershell:
 in /mnt/docker/config/cert
     minica --domains mend.local
 
+
+
+certbot certonly \
+  --dns-ovh \
+  --dns-ovh-credentials ~/dev/cert/ovh.ini \
+  --dns-ovh-propagation-seconds 60 \
+  --config-dir ~/dev/cert/config \
+  --work-di ~/dev/cert/work \
+  --logs-dir ~/dev/cert/logs \
+  -d db.mend.ovh
